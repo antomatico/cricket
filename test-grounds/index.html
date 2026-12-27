@@ -79,6 +79,7 @@ dl{margin:6px 0;gap:6px}dt{font-size:13px}dd{font-size:23px;white-space:nowrap}
 <p><strong>Rough:</strong> Lancaster Park and Carisbrook are gone, and the only figures found were unsourced. They are dashed and left out of the ranking.</p>
 <p><strong>Venues:</strong> men's Test grounds as listed on 9 September 2026, including Mackay, which hosted its first Test in August 2026.</p>
 <p class="soft">Sources: <a href="https://cricketboundary.com/grounds/australia/">CricketBoundary, Australia</a> and <a href="https://cricketboundary.com/grounds/new-zealand/">New Zealand</a> (CC BY-NC 4.0, with the 4.5 m adjustment added here); outlines © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL), via <a href="https://github.com/Tristan-Hotham/pitch-orientation">Tristan Hotham's pitch dataset</a>; <a href="https://www.espn.in/cricket/story/_/id/50366803/nz-vs-ind-eden-park-dimensions-challenge-every-angle">ESPN</a> and <a href="https://sports.yahoo.com/articles/eden-park-dimensions-boundary-sizes-093550670.html">Yahoo Sports</a> on Eden Park; <a href="https://www.austadiums.com/stadiums/brisbane-showgrounds">Austadiums, Brisbane Showgrounds</a>; <a href="https://cricketground.info/cricket-grounds-in-new-zealand.html">cricketground.info</a> for Lancaster Park and Carisbrook; <a href="https://en.wikipedia.org/wiki/List_of_Test_cricket_grounds">Wikipedia, list of Test grounds</a>.</p>
+<p id="visits" class="soft" hidden></p>
 </div></footer>
 <script>{
 // name, city, country, straight m, square m, Tests, first Test year, basis note, rough?
@@ -190,4 +191,18 @@ addEventListener('keydown',e=>{if(e.target.tagName==='SELECT')return;if(e.key===
 $('list').innerHTML=[...ranked,...G.filter(g=>g.rough)].map(g=>`<li><button data-i="${g.id}"><span class="soft">${g.rank||'–'}</span><span>${g.n}</span><i class="${g.c}${g.rough?' rough':''}" style="width:${g.area/top*100}%"></i><b>${fmt(g.area)}</b></button></li>`).join('');
 $('list').onclick=e=>{const b=e.target.closest('button');if(!b)return;stop();step=seq().findIndex(g=>g.id===+b.dataset.i);if(view==='stack')view='compare';draw();(innerWidth<=760?document.querySelector('.top'):$('field')).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:innerWidth<=760?'start':'nearest'})};
 draw();
+}</script>
+<script>{
+// Unique visitor count. A random id kept in this browser is counted once by count_visit() in Supabase.
+// Only the live site counts; saved copies of the file stay silent. Automated browsers read without counting.
+const REMOTE={url:"https://zbwriyexthhtnfptefqc.supabase.co",key:"sb_publishable_XgXgqvHcPP52vkqRuX7C_Q_rCCudnr4"};
+if(location.hostname==='antomatico.github.io')(async()=>{
+ let id=null;
+ try{if(!navigator.webdriver){id=localStorage.getItem('tg-visitor');if(!id){id=crypto.randomUUID();localStorage.setItem('tg-visitor',id)}}}catch{id=null}
+ try{
+  const res=await fetch(REMOTE.url+'/rest/v1/rpc/count_visit',{method:'POST',headers:{apikey:REMOTE.key,'Content-Type':'application/json'},body:JSON.stringify({p_page:'test-grounds',p_visitor:id})});
+  const n=res.ok?await res.json():0;
+  if(n>0){const el=document.getElementById('visits');el.textContent=n.toLocaleString('en-NZ')+(n===1?' visitor':' visitors')+' so far, each browser counted once.';el.hidden=false}
+ }catch{}
+})();
 }</script></body></html>
